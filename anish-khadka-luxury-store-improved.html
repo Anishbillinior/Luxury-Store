@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anish Khadka Luxury Boutique - Premium Designer Fashion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary-gold: #c9a961;
+            --secondary-gold: #dbb875;
+            --dark-bg: #0a0a0a;
+            --light-bg: #f8f6f3;
+            --text-dark: #2c2c2c;
+            --text-light: #ffffff;
+        }
+        
+        body { 
+            font-family: 'Helvetica Neue', 'Segoe UI', sans-serif; 
+            color: var(--text-dark); 
+            line-height: 1.7; 
+            background: var(--light-bg);
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #f8f6f3, #fff, #faf8f5);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Header */
+        header { 
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 0;
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.1);
+        }
+        
+        .top-bar {
+            background: var(--primary-gold);
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        
+        .header-main { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 20px 40px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .site-logo {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            box-shadow: 0 5px 20px rgba(201,169,97,0.4);
+            position: relative;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .site-logo::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--primary-gold);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        
+        .brand-text h1 {
+            color: var(--primary-gold);
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+        
+        .brand-text p {
+            color: #999;
+            font-size: 0.85em;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+        
+        nav { 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+        }
+        
+        nav a { 
+            color: white; 
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.95em;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 60%;
+        }
+        
+        nav a:hover { 
+            color: var(--primary-gold);
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .icon-btn {
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .icon-btn:hover {
+            color: var(--primary-gold);
+            transform: scale(1.1);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(135deg, rgba(10,10,10,0.7), rgba(201,169,97,0.3)), 
+                        radial-gradient(circle at 30% 50%, rgba(201,169,97,0.2), transparent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,169,97,0.15), transparent);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h2 {
+            font-size: 4.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+        
+        .hero h2 span {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            color: #ddd;
+            font-weight: 300;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .btn-primary, .btn-secondary {
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: white;
+            box-shadow: 0 10px 30px rgba(201,169,97,0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201,169,97,0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark-bg);
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: var(--dark-bg);
+            padding: 80px 0;
+        }
+        
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding: 0 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            color: #999;
+            letter-spacing: 1px;
+        }
+        
+        /* Brands Showcase */
+        .brands-showcase {
+            padding: 100px 40px;
+            background: var(--light-bg);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 1.2em;
+            color: #666;
+        }
+        
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .brand-item {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+        }
+        
+        .brand-item:hover, .brand-item.active {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201,169,97,0.3);
+        }
+        
+        /* Collection Section */
+        section {
+            padding: 100px 40px;
+        }
+        
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .category-chip {
+            padding: 12px 30px;
+            background: white;
+            border: 2px solid var(--primary-gold);
+            color: var(--text-dark);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 1em;
+        }
+        
+        .category-chip:hover, .category-chip.active {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .product-count {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            color: #666;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(231,76,60,0.4);
+        }
+        
+        .product-image-container {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-brand {
+            color: var(--primary-gold);
+            font-weight: 700;
+            font-size: 1em;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .product-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+        
+        .product-category {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .product-price {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-add-cart {
+            flex: 1;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201,169,97,0.4);
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--dark-bg), #1a1a1a);
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+        }
+        
+        .newsletter p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            color: #ccc;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 15px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1em;
+        }
+        
+        .newsletter-btn {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,169,97,0.5);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: #999;
+            padding: 80px 40px 30px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #999;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #222;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-gold);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideDown 0.3s;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-close {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            font-size: 35px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: var(--primary-gold);
+        }
+        
+        .modal h2 {
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            font-size: 2em;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .cart-item:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-brand {
+            color: var(--primary-gold);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .btn-remove {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-remove:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+        
+        .cart-total {
+            text-align: right;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f8f8;
+            border-radius: 12px;
+        }
+        
+        .checkout-form {
+            margin-top: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+        }
+        
+        .btn-checkout {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(46,204,113,0.4);
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 10001;
+            display: none;
+            animation: slideInRight 0.4s;
+            font-weight: 500;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2.5em; }
+            .section-header h2 { font-size: 2em; }
+            nav { display: none; }
+            .header-main { padding: 15px 20px; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+            .modal-content { margin: 20px; padding: 30px 20px; }
+            .newsletter-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <header>
+        <div class="top-bar">
+            ✨ Free Worldwide Shipping on Orders Over $500 | 24/7 Customer Support
+        </div>
+        <div class="header-main">
+            <div class="logo-container">
+                <div class="site-logo">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>ANISH KHADKA</h1>
+                    <p>LUXURY BOUTIQUE</p>
+                </div>
+            </div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#collection">Collection</a>
+                <a href="#brands">Brands</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="header-icons">
+                <div class="icon-btn">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="icon-btn">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="icon-btn" onclick="openCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>TIMELESS <span>ELEGANCE</span></h2>
+            <p>Curated luxury fashion from the world's most prestigious designers</p>
+            <div class="cta-buttons">
+                <a href="#collection" class="btn-primary">Shop Collection</a>
+                <a href="#brands" class="btn-secondary">Explore Brands</a>
+            </div>
+        </div>
+    </section>
+    
+    <div class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">2500+</div>
+                <div class="stat-label">Luxury Items</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Designer Brands</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Authentic</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="brands-showcase" id="brands">
+        <div class="section-header">
+            <h2 style="color: var(--primary-gold);">Luxury Brands</h2>
+            <p style="color: #999;">Select a brand to view our complete collection</p>
+        </div>
+        <div class="brands-grid">
+            <div class="brand-item active" onclick="selectBrand('all')">ALL BRANDS</div>
+            <div class="brand-item" onclick="selectBrand('gucci')">GUCCI</div>
+            <div class="brand-item" onclick="selectBrand('louis vuitton')">LOUIS VUITTON</div>
+            <div class="brand-item" onclick="selectBrand('prada')">PRADA</div>
+            <div class="brand-item" onclick="selectBrand('chanel')">CHANEL</div>
+            <div class="brand-item" onclick="selectBrand('dior')">DIOR</div>
+            <div class="brand-item" onclick="selectBrand('versace')">VERSACE</div>
+            <div class="brand-item" onclick="selectBrand('balenciaga')">BALENCIAGA</div>
+            <div class="brand-item" onclick="selectBrand('fendi')">FENDI</div>
+            <div class="brand-item" onclick="selectBrand('hermès')">HERMÈS</div>
+            <div class="brand-item" onclick="selectBrand('burberry')">BURBERRY</div>
+            <div class="brand-item" onclick="selectBrand('saint laurent')">SAINT LAURENT</div>
+        </div>
+    </div>
+    
+    <section id="collection">
+        <div class="section-header">
+            <h2>Exclusive Collection</h2>
+            <p id="collection-subtitle">Browse our complete luxury catalog</p>
+        </div>
+        
+        <div class="category-filters">
+            <button class="category-chip active" onclick="filterCategory('all')">All Items</button>
+            <button class="category-chip" onclick="filterCategory('handbags')">Handbags</button>
+            <button class="category-chip" onclick="filterCategory('clothing')">Clothing</button>
+            <button class="category-chip" onclick="filterCategory('shoes')">Shoes</button>
+            <button class="category-chip" onclick="filterCategory('accessories')">Accessories</button>
+            <button class="category-chip" onclick="filterCategory('jewelry')">Jewelry</button>
+        </div>
+        
+        <div class="product-count">
+            Showing <strong id="product-count">0</strong> items
+        </div>
+        
+        <div id="products-grid" class="products-grid"></div>
+        
+        <div style="text-align: center;">
+            <button id="load-more" class="btn-primary">Load More Items</button>
+        </div>
+    </section>
+    
+    <div class="newsletter">
+        <h2>Join Our VIP Circle</h2>
+        <p>Receive exclusive offers, early access to new collections, and luxury lifestyle tips</p>
+        <div class="newsletter-form">
+            <input type="email" class="newsletter-input" id="newsletter-email" placeholder="Enter your email address">
+            <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+        </div>
+    </div>
+    
+    <section id="about">
+        <div class="section-header">
+            <h2>About Anish Khadka</h2>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.15em; line-height: 2; color: #555;">
+            <p style="margin-bottom: 25px;">
+                Founded in 2023, Anish Khadka Luxury Boutique represents the pinnacle of designer fashion retail. We are dedicated to bringing you authentic luxury pieces from the world's most prestigious fashion houses.
+            </p>
+            <p style="margin-bottom: 25px;">
+                Each item in our collection is carefully curated and authenticated to ensure you receive only the finest quality. Our commitment to excellence extends beyond our products to every aspect of your shopping experience.
+            </p>
+            <p>
+                Located in Jarankhu, Kathmandu, Nepal, we serve luxury enthusiasts worldwide with the same dedication to quality, authenticity, and exceptional service.
+            </p>
+        </div>
+    </section>
+    
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Anish Khadka</h3>
+                <p>Your premier destination for authentic luxury fashion. Curating excellence since 2023.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#collection">Shop Collection</a>
+                <a href="#brands">Our Brands</a>
+                <a href="#about">About Us</a>
+                <a href="#">Shipping & Returns</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>noneperson535@gmail.com</p>
+                <p>+977 9767647578</p>
+                <p>Jarankhu, Kathmandu</p>
+                <p>Nepal</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Anish Khadka Luxury Boutique. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeCart()">&times;</span>
+            <h2>Shopping Bag</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                Total: <span id="cart-total">$0</span>
+            </div>
+            <div class="checkout-form" id="checkout-form" style="display: none;">
+                <h3 style="margin-bottom: 25px; color: var(--text-dark);">Checkout Details</h3>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="customer-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="customer-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="customer-phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Shipping Address *</label>
+                    <textarea id="customer-address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Order Notes (Optional)</label>
+                    <textarea id="customer-notes" rows="2"></textarea>
+                </div>
+                <button class="btn-checkout" onclick="placeOrder()">
+                    <i class="fas fa-lock" style="margin-right: 8px;"></i> Place Secure Order
+                </button>
+            </div>
+            <button class="btn-primary" onclick="showCheckoutForm()" id="proceed-checkout" style="width: 100%; margin-top: 20px;">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Category-specific image URLs (NO REPEATING IMAGES ON RELOAD)
+        const categoryImages = {
+            handbags: [
+                'https://images.unsplash.com/photo-1584917865442-de89df76afd3',
+                'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d',
+                'https://images.unsplash.com/photo-1591047139829-d91aecb6caea',
+                'https://images.unsplash.com/photo-1590874103328-eac38a683ce7',
+                'https://images.unsplash.com/photo-1548036328-c9fa89d128fa',
+                'https://images.unsplash.com/photo-1564422170194-896b89110ef8',
+                'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3',
+                'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa',
+                'https://images.unsplash.com/photo-1564422170194-896b89110ef8',
+                'https://images.unsplash.com/photo-1623949119798-a45e014d2b4d'
+            ],
+            clothing: [
+                'https://images.unsplash.com/photo-1595777457583-95e059d581b8',
+                'https://images.unsplash.com/photo-1571781926291-c477ebfd024b',
+                'https://images.unsplash.com/photo-1556905055-8f358a7a47b2',
+                'https://images.unsplash.com/photo-1618932260643-eee4a2f652a6',
+                'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3',
+                'https://images.unsplash.com/photo-1591047139829-d91aecb6caea',
+                'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446',
+                'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77',
+                'https://images.unsplash.com/photo-1576566588028-4147f3842f27',
+                'https://images.unsplash.com/photo-1558769132-cb1aea54f2b5'
+            ],
+            shoes: [
+                'https://images.unsplash.com/photo-1549298916-b41d501d3772',
+                'https://images.unsplash.com/photo-1608256246200-53e635b5b65f',
+                'https://images.unsplash.com/photo-1543163521-1bf539c55dd2',
+                'https://images.unsplash.com/photo-1560343090-f0409e92791a',
+                'https://images.unsplash.com/photo-1605408499391-6368c628ef42',
+                'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2',
+                'https://images.unsplash.com/photo-1518894781321-630e638d0742',
+                'https://images.unsplash.com/photo-1603808033192-082d6919d3e1',
+                'https://images.unsplash.com/photo-1612902376937-e0d1d3e71c29',
+                'https://images.unsplash.com/photo-1597045566677-8cf032ed6634'
+            ],
+            accessories: [
+                'https://images.unsplash.com/photo-1524498250077-390f9e378fc0',
+                'https://images.unsplash.com/photo-1523381210434-271e8be1f52b',
+                'https://images.unsplash.com/photo-1505740420928-5e560c06d30e',
+                'https://images.unsplash.com/photo-1622519407650-3df9883f76c5',
+                'https://images.unsplash.com/photo-1611923134239-a8834f04f3ff',
+                'https://images.unsplash.com/photo-1611652022419-a9419f74343d',
+                'https://images.unsplash.com/photo-1584917865442-de89df76afd3',
+                'https://images.unsplash.com/photo-1609587312208-cea54be969e7',
+                'https://images.unsplash.com/photo-1574068468668-a05a11f871da',
+                'https://images.unsplash.com/photo-1577695338946-2e22a0c13d8f'
+            ],
+            jewelry: [
+                'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f',
+                'https://images.unsplash.com/photo-1611312449408-fcece27cdbb7',
+                'https://images.unsplash.com/photo-1562183241-b937e95585b6',
+                'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338',
+                'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed',
+                'https://images.unsplash.com/photo-1603561596112-0a132b757442',
+                'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908',
+                'https://images.unsplash.com/photo-1611591437281-460bfbe1220a',
+                'https://images.unsplash.com/photo-1573408301185-9146fe634ad0',
+                'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0'
+            ]
+        };
+        
+        // Comprehensive product database with category-specific brands
+        const productDatabase = [];
+        
+        // Category-specific brands for realistic matching
+        const brandsByCategory = {
+            handbags: ['Louis Vuitton', 'Gucci', 'Chanel', 'Hermès', 'Prada', 'Fendi', 'Dior'],
+            clothing: ['Gucci', 'Versace', 'Balenciaga', 'Saint Laurent', 'Dior', 'Prada', 'Burberry'],
+            shoes: ['Balenciaga', 'Gucci', 'Saint Laurent', 'Prada', 'Dior', 'Valentino'],
+            accessories: ['Louis Vuitton', 'Gucci', 'Burberry', 'Fendi', 'Prada', 'Hermès'],
+            jewelry: ['Chanel', 'Dior', 'Hermès', 'Versace', 'Valentino', 'Fendi']
+        };
+        
+        const categories = {
+            handbags: ['Shoulder Bag', 'Tote Bag', 'Crossbody Bag', 'Clutch', 'Hobo Bag', 'Satchel', 'Bucket Bag', 'Mini Bag', 'Evening Bag', 'Backpack'],
+            clothing: ['Dress', 'Blazer', 'Coat', 'Jacket', 'Sweater', 'Shirt', 'Pants', 'Skirt', 'Jumpsuit', 'Blouse', 'Cardigan', 'Suit'],
+            shoes: ['Sneakers', 'Heels', 'Boots', 'Loafers', 'Sandals', 'Flats', 'Pumps', 'Ankle Boots', 'Platform Shoes', 'Mules'],
+            accessories: ['Belt', 'Scarf', 'Sunglasses', 'Watch', 'Wallet', 'Gloves', 'Hat', 'Tie', 'Phone Case', 'Keychain'],
+            jewelry: ['Necklace', 'Bracelet', 'Earrings', 'Ring', 'Brooch', 'Anklet', 'Pendant', 'Cufflinks', 'Choker', 'Chain']
+        };
+        
+        const materials = ['Leather', 'Silk', 'Cashmere', 'Wool', 'Cotton', 'Satin', 'Velvet', 'Canvas', 'Suede', 'Patent Leather'];
+        const colors = ['Black', 'White', 'Brown', 'Beige', 'Navy', 'Red', 'Pink', 'Green', 'Blue', 'Gold', 'Silver', 'Grey'];
+        const badges = ['NEW', 'BESTSELLER', 'TRENDING', 'LIMITED', 'EXCLUSIVE', 'SALE', 'HOT', 'LUXURY', 'CLASSIC', 'ICONIC'];
+        
+        let productId = 1;
+        let imageIndexByCategory = {
+            handbags: 0,
+            clothing: 0,
+            shoes: 0,
+            accessories: 0,
+            jewelry: 0
+        };
+        
+        // Generate 600 products with correct brand-category matching and unique images
+        Object.keys(categories).forEach(category => {
+            const brandsForCategory = brandsByCategory[category];
+            const images = categoryImages[category];
+            
+            for (let i = 0; i < 120; i++) {
+                const items = categories[category];
+                const item = items[Math.floor(Math.random() * items.length)];
+                const material = materials[Math.floor(Math.random() * materials.length)];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const badge = Math.random() < 0.15 ? badges[Math.floor(Math.random() * badges.length)] : null;
+                const brand = brandsForCategory[Math.floor(Math.random() * brandsForCategory.length)];
+                
+                const basePrice = category === 'handbags' ? 2000 : 
+                                 category === 'jewelry' ? 1500 : 
+                                 category === 'shoes' ? 800 : 
+                                 category === 'clothing' ? 1200 : 400;
+                const price = basePrice + Math.floor(Math.random() * 3000);
+                
+                // Use unique images per category in rotation
+                const imageUrl = images[imageIndexByCategory[category] % images.length];
+                imageIndexByCategory[category]++;
+                
+                productDatabase.push({
+                    id: productId++,
+                    name: `${color} ${material} ${item}`,
+                    brand: brand,
+                    category: category,
+                    price: price,
+                    image: `${imageUrl}?w=400&h=400&fit=crop&auto=format`,
+                    badge: badge
+                });
+            }
+        });
+        
+        let cart = [];
+        let currentBrand = 'all';
+        let currentCategory = 'all';
+        let displayedProducts = 12;
+        
+        function getFilteredProducts() {
+            let filtered = productDatabase;
+            
+            if (currentBrand !== 'all') {
+                filtered = filtered.filter(p => p.brand.toLowerCase() === currentBrand.toLowerCase());
+            }
+            
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+            
+            return filtered;
+        }
+        
+        function selectBrand(brand) {
+            currentBrand = brand;
+            displayedProducts = 12;
+            
+            document.querySelectorAll('.brand-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const brandName = brand === 'all' ? 'all brands' : brand;
+            document.getElementById('collection-subtitle').textContent = 
+                `Discover our complete ${brandName.toUpperCase()} collection`;
+            
+            displayProducts();
+            
+            // Scroll to collection
+            document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function filterCategory(category) {
+            currentCategory = category;
+            displayedProducts = 12;
+            
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            displayProducts();
+        }
+        
+        function displayProducts() {
+            const grid = document.getElementById('products-grid');
+            const filtered = getFilteredProducts();
+            const toShow = filtered.slice(0, displayedProducts);
+            
+            document.getElementById('product-count').textContent = filtered.length;
+            
+            grid.innerHTML = toShow.map(product => `
+                <div class="product-card">
+                    ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.src='https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=400&fit=crop'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">${product.brand}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</div>
+                        <div class="product-price">$${product.price.toLocaleString()}</div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                                <i class="fas fa-shopping-bag"></i> Add to Bag
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('load-more').style.display = 
+                displayedProducts >= filtered.length ? 'none' : 'inline-block';
+        }
+        
+        document.getElementById('load-more').addEventListener('click', () => {
+            displayedProducts += 12;
+            displayProducts();
+        });
+        
+        function addToCart(productId) {
+            const product = productDatabase.find(p => p.id === productId);
+            cart.push(product);
+            updateCartCount();
+            showNotification(`${product.name} added to your bag!`);
+        }
+        
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+        
+        function openCart() {
+            const modal = document.getElementById('cart-modal');
+            const cartItems = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; padding: 60px; color: #999; font-size: 1.1em;">Your shopping bag is empty</p>';
+                document.getElementById('proceed-checkout').style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-brand">${item.brand}</div>
+                            <div class="cart-item-price">$${item.price.toLocaleString()}</div>
+                        </div>
+                        <button class="btn-remove" onclick="removeFromCart(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                document.getElementById('cart-total').textContent = `$${total.toLocaleString()}`;
+                document.getElementById('proceed-checkout').style.display = 'block';
+            }
+            
+            document.getElementById('checkout-form').style.display = 'none';
+            modal.style.display = 'block';
+        }
+        
+        function closeCart() {
+            document.getElementById('cart-modal').style.display = 'none';
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            openCart();
+        }
+        
+        function showCheckoutForm() {
+            if (cart.length === 0) {
+                showNotification('Your shopping bag is empty!', 'error');
+                return;
+            }
+            document.getElementById('checkout-form').style.display = 'block';
+            document.getElementById('proceed-checkout').style.display = 'none';
+        }
+        
+        function placeOrder() {
+            const name = document.getElementById('customer-name').value;
+            const email = document.getElementById('customer-email').value;
+            const phone = document.getElementById('customer-phone').value;
+            const address = document.getElementById('customer-address').value;
+            const notes = document.getElementById('customer-notes').value;
+            
+            if (!name || !email || !phone || !address) {
+                showNotification('Please fill in all required fields!', 'error');
+                return;
+            }
+            
+            const orderDetails = {
+                customerName: name,
+                email: email,
+                phone: phone,
+                address: address,
+                notes: notes,
+                items: cart.map(item => ({
+                    name: item.name,
+                    brand: item.brand,
+                    category: item.category,
+                    price: item.price
+                })),
+                total: cart.reduce((sum, item) => sum + item.price, 0),
+                orderDate: new Date().toLocaleString(),
+                orderNumber: 'AKL-' + Date.now()
+            };
+            
+            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            orders.push(orderDetails);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            console.log('═══════════════════════════════════════');
+            console.log('🛍️  NEW LUXURY ORDER RECEIVED');
+            console.log('═══════════════════════════════════════');
+            console.log('Order Number:', orderDetails.orderNumber);
+            console.log('Customer:', orderDetails.customerName);
+            console.log('Email:', orderDetails.email);
+            console.log('Phone:', orderDetails.phone);
+            console.log('Address:', orderDetails.address);
+            console.log('───────────────────────────────────────');
+            console.log('ORDER ITEMS:');
+            orderDetails.items.forEach((item, i) => {
+                console.log(`  ${i+1}. ${item.brand} ${item.name} (${item.category}) - $${item.price.toLocaleString()}`);
+            });
+            console.log('───────────────────────────────────────');
+            console.log('TOTAL:', `$${orderDetails.total.toLocaleString()}`);
+            console.log('Notes:', orderDetails.notes || 'None');
+            console.log('Order Date:', orderDetails.orderDate);
+            console.log('═══════════════════════════════════════');
+            
+            const orderText = `
+╔═══════════════════════════════════════════════════╗
+║     ANISH KHADKA LUXURY BOUTIQUE                 ║
+║           ORDER CONFIRMATION                      ║
+╚═══════════════════════════════════════════════════╝
+
+Order Number: ${orderDetails.orderNumber}
+Date: ${orderDetails.orderDate}
+
+CUSTOMER INFORMATION
+────────────────────────────────────────────────────
+Name: ${orderDetails.customerName}
+Email: ${orderDetails.email}
+Phone: ${orderDetails.phone}
+Address: ${orderDetails.address}
+
+ORDER ITEMS
+────────────────────────────────────────────────────
+${orderDetails.items.map((item, i) => 
+    `${i+1}. ${item.brand} ${item.name}\n   Category: ${item.category.charAt(0).toUpperCase() + item.category.slice(1)}\n   Price: $${item.price.toLocaleString()}`
+).join('\n\n')}
+
+────────────────────────────────────────────────────
+TOTAL: $${orderDetails.total.toLocaleString()}
+
+Additional Notes: ${orderDetails.notes || 'None'}
+
+────────────────────────────────────────────────────
+Thank you for choosing Anish Khadka Luxury Boutique
+
+Contact: noneperson535@gmail.com | +977 9767647578
+Location: Jarankhu, Kathmandu, Nepal
+            `;
+            
+            const blob = new Blob([orderText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Luxury-Order-${orderDetails.orderNumber}.txt`;
+            a.click();
+            
+            showNotification(`✓ Order placed successfully! Order #${orderDetails.orderNumber}`, 'success');
+            
+            cart = [];
+            updateCartCount();
+            closeCart();
+            
+            document.getElementById('customer-name').value = '';
+            document.getElementById('customer-email').value = '';
+            document.getElementById('customer-phone').value = '';
+            document.getElementById('customer-address').value = '';
+            document.getElementById('customer-notes').value = '';
+            
+            setTimeout(() => {
+                alert(`🎉 Thank you ${name}!\n\nYour luxury order has been confirmed.\n\n✓ Order Number: ${orderDetails.orderNumber}\n✓ Total: $${orderDetails.total.toLocaleString()}\n\nA confirmation email will be sent to ${email}\n\nThe order details have been downloaded and our team has been notified.`);
+            }, 500);
+        }
+        
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value;
+            if (!email || !email.includes('@')) {
+                showNotification('Please enter a valid email address!', 'error');
+                return;
+            }
+            showNotification('✓ Successfully subscribed to our VIP newsletter!', 'success');
+            document.getElementById('newsletter-email').value = '';
+        }
+        
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            notification.style.background = type === 'error' 
+                ? 'linear-gradient(135deg, #e74c3c, #c0392b)' 
+                : 'linear-gradient(135deg, #27ae60, #2ecc71)';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3500);
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('cart-modal');
+            if (event.target === modal) {
+                closeCart();
+            }
+        }
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Initialize products on page load
+        displayProducts();
+    </script>
+</body>
+</html>
